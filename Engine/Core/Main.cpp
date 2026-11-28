@@ -1,63 +1,40 @@
 #include <iostream>
-#include "../Math/Vector4.hpp"
-
-void printVector(const Vector4& v)
-{
-    std::cout << "("
-              << v.x << ", "
-              << v.y << ", "
-              << v.z << ", "
-              << v.w << ")\n";
-}
+#include "../Math/Vector3.hpp"
+#include "../Math/Quaternion.hpp"
 
 int main()
 {
-    std::cout << "Vector4 tests\n\n";
+    Quaternion q1;
+    Quaternion q2(2.0f, 3.0f, 4.0f, 5.0f);
+    constexpr float PI = 3.14159265358979323846f;
 
-    Vector4 zero;
-    Vector4 a(1.0f, 2.0f, 3.0f, 1.0f);
-    Vector4 b(4.0f, 5.0f, 6.0f, 1.0f);
+    Quaternion q4 = Quaternion::fromAxisAngle(
+        Vector3(0, 1, 0), 0.0f
+    );
+    std::cout << "rotation 0 : "
+        << q4.w << ", " << q4.x << ", "
+        << q4.y << ", " << q4.z << "\n";
 
-    std::cout << "default constructor\n";
-    printVector(zero);
+    Quaternion q5 = Quaternion::fromAxisAngle(
+        Vector3(0, 1, 0), PI / 2.0f
+    );
+    std::cout << "rotation Y PI/2: "
+        << q5.w << ", " << q5.x << ", "
+        << q5.y << ", " << q5.z << "\n";
 
-    std::cout << "parameterized constructor\n";
-    printVector(a);
+    Quaternion q6 = Quaternion::fromAxisAngle(
+        Vector3(1, 0, 0), PI
+    );
+    std::cout << "rotation X PI: "
+        << q6.w << ", " << q6.x << ", "
+        << q6.y << ", " << q6.z << "\n";
 
-    std::cout << "Addition:\n";
-    printVector(a + b);
+    std::cout << "Length q2 : " << q2.length() << "\n";
 
-    std::cout << "subtraction:\n";
-    printVector(b - a);
-
-    std::cout << "scalar multiplication:\n";
-    printVector(a * 2.0f);
-
-    std::cout << "scalar division:\n";
-    printVector(b / 2.0f);
-
-    std::cout << "dot product:\n";
-    std::cout << a.dot(b) << "\n";
-
-    std::cout << "length:\n";
-    Vector4 c(1.0f, 2.0f, 2.0f, 0.0f);
-    std::cout << c.length() << "\n";
-
-    std::cout << "normalization:\n";
-    Vector4 d(0.0f, 3.0f, 0.0f, 0.0f);
-    printVector(d.normalized());
-
-    std::cout << "zero vector normalization:\n";
-    printVector(zero.normalized());
-
-    std::cout << "point + Direction:\n";
-    Vector4 point(1.0f, 2.0f, 3.0f, 1.0f);
-    Vector4 direction(2.0f, 0.0f, 1.0f, 0.0f);
-    printVector(point + direction);
-
-    std::cout << "point - point:\n";
-    Vector4 point2(4.0f, 5.0f, 6.0f, 1.0f);
-    printVector(point2 - point);
+    Quaternion q7 = q2.normalized();
+    std::cout << "normalized q2: "
+        << q7.w << ", " << q7.x << ", "
+        << q7.y << ", " << q7.z << "\n";
 
     return 0;
 }

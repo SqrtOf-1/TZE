@@ -1,4 +1,6 @@
 #pragma once
+//this is all pretty much self explanatory, it's all simple algebra
+
 
 class Vector3 {
 public:

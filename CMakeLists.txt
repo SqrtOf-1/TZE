@@ -16,4 +16,5 @@ add_executable(TZE
     Engine/Game/Player.cpp
     Engine/Math/Vector4.cpp
     Engine/Scene/Transform.cpp
+    Engine/Math/Quaternion.cpp
 )

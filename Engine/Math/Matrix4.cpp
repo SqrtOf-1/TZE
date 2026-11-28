@@ -2,6 +2,8 @@
 #include <iostream>
 #include <cmath>
 
+//yes, you can encode space transformations in matrices. Why ? I dont know like trigonometry and stuff dont ask me
+
 Matrix4::Matrix4()
 {
     for (int i = 0; i < 16; i++)
