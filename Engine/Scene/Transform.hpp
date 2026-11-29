@@ -1,12 +1,14 @@
 #pragma once
 
 #include "../Math/Vector3.hpp"
+#include "../Math/Quaternion.hpp"
 #include "../Math/Matrix4.hpp"
 
-class Transform {
+class Transform
+{
 public:
     Vector3 position;
-    Vector3 rotation;
+    Quaternion rotation;
     Vector3 scale;
 
     Transform();

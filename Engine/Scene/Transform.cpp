@@ -12,13 +12,9 @@ Transform::Transform()
 Matrix4 Transform::getModelMatrix() const
 {
     Matrix4 T = Matrix4::translation(position);
-
-    Matrix4 Rz = Matrix4::rotationZ(rotation.z);
-    Matrix4 Ry = Matrix4::rotationY(rotation.y);
-    Matrix4 Rx = Matrix4::rotationX(rotation.x);
-
+    Matrix4 R = rotation.toMatrix4();
     Matrix4 S = Matrix4::scale(scale);
 
-    return T * Rz * Ry * Rx * S;
+    return T * R * S;
 
 }
