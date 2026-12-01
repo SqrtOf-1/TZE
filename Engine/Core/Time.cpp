@@ -3,22 +3,51 @@
 
 using Clock = std::chrono::steady_clock;
 
-static auto lastFrameTime = Clock::now();
+static Clock::time_point previousFrame;
+static Clock::time_point frameStart;
 
-float Time::currentDeltaTime = 0.0f;
+static float delta = 0.0f;
+static float frame = 0.0f;
 
-void Time::update()
+void Time::initialize()
 {
+    previousFrame = Clock::now();
+    frameStart = previousFrame;
+    delta = 0.0f;
+    frame = 0.0f;
+}
 
-    auto currentTime = Clock::now();
+void Time::update() //mesures time since beggining of previous frame
+{
+    frameStart = Clock::now();
 
-    std::chrono::duration<float> elapsedTime =
-        currentTime - lastFrameTime;
-    currentDeltaTime = elapsedTime.count();
-    lastFrameTime = currentTime;
+    delta = std::chrono::duration<float>(
+        frameStart - previousFrame
+    ).count();
+
+    previousFrame = frameStart;
+}
+
+void Time::finishFrame()
+{
+    auto frameEnd = Clock::now();
+
+    frame = std::chrono::duration<float>(
+        frameEnd - frameStart
+    ).count();
 }
 
 float Time::deltaTime()
 {
-    return currentDeltaTime;
+    return delta;
+}
+
+float Time::frameTime()
+{
+    return frame;
+}
+
+float Time::fps()
+{
+    return frame > 0.0f ? 1.0f / frame : 0.0f;
 }

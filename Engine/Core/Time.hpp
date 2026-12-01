@@ -1,11 +1,13 @@
 #pragma once
 
-class Time {
+class Time
+{
 public:
+    static void initialize();
     static void update();
+    static void finishFrame();
 
     static float deltaTime();
-
-private:
-    static float currentDeltaTime;
+    static float frameTime();
+    static float fps();
 };
