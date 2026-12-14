@@ -115,8 +115,8 @@ Vector3 Vector3::operator/(float scalar) const
 {
     assert(scalar != 0.0f);
     return Vector3(
-        x * scalar,
-        y * scalar,
-        z * scalar
+        x / scalar,
+        y / scalar,
+        z / scalar
     );
 }

@@ -1,5 +1,6 @@
 #include "Engine.hpp"
 #include "Time.hpp"
+#include "../Platform/Platform.hpp"
 
 #include <iostream>
 #include <chrono>
@@ -8,12 +9,23 @@
 Engine::Engine()
 {
     running = false;
+    platformInitialized = false;
 }
 
-void Engine::initialize()
+bool Engine::initialize()
 {
+    std::cout << "engine initialization" << std::endl;
+
+    if (!Platform::initialize())
+    {
+        std::cerr << "error while initailizing the platform" << std::endl;
+        return false;
+    }
+    platformInitialized = true;
     running = true;
     Time::initialize();
+
+    return true;
 }
 
 void Engine::run()
@@ -71,17 +83,20 @@ void Engine::update(float fixedDeltaTime)
     player.move(direction, 2.0f, fixedDeltaTime);
 
     Vector3 position = player.getPosition();
-
-    std::cout << "Position du joueur : " << position.x << ", " << position.y << ", " << position.z << '\n';
 }
 
 void Engine::render()
 {
-    std::cout << "Rendu de l'image" << std::endl;
+    //std::cout << "Rendu de l'image" << std::endl;
 }
 
 void Engine::shutdown()
 {
     running = false;
-    std::cout << "Arret du moteur" << std::endl;
+    std::cout << "engine stop" << std::endl;
+    if (platformInitialized)
+    {
+        Platform::shutdown();
+        platformInitialized = false;
+    }
 }

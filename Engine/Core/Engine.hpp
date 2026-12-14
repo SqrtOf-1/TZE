@@ -1,14 +1,16 @@
 #pragma once
 
 #include "Time.hpp"
-#include "Player.hpp"
+#include "../Game/Player.hpp"
+
+
 
 class Engine
 {
 public:
     Engine();
 
-    void initialize();
+    bool initialize();
     void run();
     void update(float fixedDeltaTime);
     void render();
@@ -17,4 +19,5 @@ public:
 private:
     bool running;
     Player player;
+    bool platformInitialized = false;
 };

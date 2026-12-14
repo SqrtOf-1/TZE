@@ -6,6 +6,8 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+find_package(SDL3 REQUIRED CONFIG)
+
 add_executable(TZE
     Engine/Core/Main.cpp
     Engine/Core/Engine.cpp
@@ -17,4 +19,7 @@ add_executable(TZE
     Engine/Math/Vector4.cpp
     Engine/Scene/Transform.cpp
     Engine/Math/Quaternion.cpp
+    Engine/Platform/Platform.cpp
 )
+
+target_link_libraries(TZE PRIVATE SDL3::SDL3)
