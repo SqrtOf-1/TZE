@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(SDL3 REQUIRED CONFIG)
+find_library(GLES_LIBRARY GLESv2 REQUIRED)
 
 add_executable(TZE
     Engine/Core/Main.cpp
@@ -23,3 +24,7 @@ add_executable(TZE
 )
 
 target_link_libraries(TZE PRIVATE SDL3::SDL3)
+target_link_libraries(TZE PRIVATE
+    SDL3::SDL3
+    ${GLES_LIBRARY}
+)

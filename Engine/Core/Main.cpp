@@ -11,7 +11,6 @@ int main()
     {
         return 1;
     }
-    engine.initialize();
     engine.run();
     engine.shutdown();
 

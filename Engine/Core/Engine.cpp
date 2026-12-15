@@ -34,10 +34,17 @@ void Engine::run()
     const auto targetFrameTime = std::chrono::duration<double>(1.0 / 60.0);
 
     float accumulator = 0.0f;
-    int frameCount = 0;
 
     while (running)
     {
+
+        if (!Platform::pollEvents())
+        {
+            running = false;
+            break;
+        }
+
+
         auto frameStart = std::chrono::steady_clock::now();
 
         Time::update();
@@ -60,19 +67,6 @@ void Engine::run()
         }
 
         Time::finishFrame(); // mesures the total duration of a frame, wait included
-
-        if (++frameCount % 60 == 0)
-        {
-            std::cout << "FPS : " << Time::fps()
-                      << " | Frame time : "
-                      << Time::frameTime() * 1000.0f
-                      << " ms\n";
-        }
-
-        if (frameCount >= 1000)
-        {
-            running = false;
-        }
     }
 }
 
