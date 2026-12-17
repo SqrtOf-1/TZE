@@ -1,6 +1,9 @@
 #include "Engine.hpp"
 #include "Time.hpp"
 #include "../Platform/Platform.hpp"
+#include "../Graphics/Renderer.hpp"
+
+#include <GLES3/gl31.h>
 
 #include <iostream>
 #include <chrono>
@@ -23,6 +26,14 @@ bool Engine::initialize()
     }
     platformInitialized = true;
     running = true;
+
+    if (!Renderer::initialize())
+    {
+        Platform::shutdown();
+        platformInitialized = false;
+        return false;
+    }
+
     Time::initialize();
 
     return true;
@@ -81,7 +92,15 @@ void Engine::update(float fixedDeltaTime)
 
 void Engine::render()
 {
-    //std::cout << "Rendu de l'image" << std::endl;
+    int width = 0;
+    int height = 0;
+
+    Platform::getWindowSize(width, height);
+
+    Renderer::setViewport(width, height);
+    Renderer::render();
+
+    Platform::swapBuffers();
 }
 
 void Engine::shutdown()

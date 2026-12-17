@@ -3,6 +3,7 @@
 #include <iostream>
 #include <GLES3/gl31.h>
 
+
 SDL_Window* Platform::window = nullptr;
 SDL_GLContext Platform::glContext = nullptr;
 
@@ -100,4 +101,13 @@ bool Platform::pollEvents()
     }
 
     return true;
+}
+
+void Platform::swapBuffers()
+{
+    SDL_GL_SwapWindow(window);
+}
+void Platform::getWindowSize(int& width, int& height)
+{
+    SDL_GetWindowSizeInPixels(window, &width, &height);
 }

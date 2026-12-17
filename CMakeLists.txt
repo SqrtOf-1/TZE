@@ -7,7 +7,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(SDL3 REQUIRED CONFIG)
-find_library(GLES_LIBRARY GLESv2 REQUIRED)
+find_package(GLEW REQUIRED)
+find_package(OpenGL REQUIRED)
 
 add_executable(TZE
     Engine/Core/Main.cpp
@@ -21,10 +22,12 @@ add_executable(TZE
     Engine/Scene/Transform.cpp
     Engine/Math/Quaternion.cpp
     Engine/Platform/Platform.cpp
+    Engine/Graphics/Renderer.cpp
+    Engine/Graphics/Triangle.cpp
 )
 
-target_link_libraries(TZE PRIVATE SDL3::SDL3)
 target_link_libraries(TZE PRIVATE
     SDL3::SDL3
-    ${GLES_LIBRARY}
+    GLEW::GLEW
+    OpenGL::GL
 )
